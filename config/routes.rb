@@ -1,10 +1,15 @@
 Rails.application.routes.draw do
-  get "home/index"
 
   # Rails 8 authentication
   resources :passwords, param: :token
   resource :session
+  
+  resources :species, only: [:show, :index]
 
+  # Rutas del buscador
+  get "search", to: "search#index"
+  get "autocomplete", to: "search#autocomplete"
+  
   # Users
   resources :users, only: [:new, :create, :show, :edit, :update]
 

@@ -1,0 +1,10 @@
+.container.mx-auto.px-4.py-8
+  .max-w-4xl.mx-auto
+    %h1.text-3xl.font-bold.text-gray-800.mb-8 Especies en Enciclovida
+    
+    .grid.grid-cols-1.md:grid-cols-2.gap-4
+      - @species.each do |especie|
+        = link_to species_path(especie.IdNombre), 
+        class: "block bg-white rounded-lg shadow-md p-4 hover:shadow-lg transition" do
+          %h2.text-lg.font-semibold.text-gray-800= especie.nombre_cientifico
+          

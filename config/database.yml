@@ -17,6 +17,9 @@ development:
     port: 3306
     database: <%= ENV["DATABASE_CATALOGOS"] %>
 
+
+
+
   fichas:
     <<: *default
     adapter: mysql2

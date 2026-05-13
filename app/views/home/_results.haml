@@ -1,0 +1,12 @@
+# app/views/search/_results.html.haml
+- if species.any?
+  - species.each do |especie|
+    .bg-white.rounded-lg.shadow-md.p-6.mb-4
+      = link_to species_path(especie.IdNombre), class: "block hover:bg-gray-50 transition" do
+        %h2.text-xl.font-semibold.text-gray-800= especie.nombre_cientifico
+        %p.text-gray-600.mt-1
+          %strong Nombre común: 
+          = especie.nombre_comun.presence || "No disponible"
+- else
+  .text-center.py-8
+    %p.text-gray-500 No se encontraron especies

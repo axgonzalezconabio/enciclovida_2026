@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_05_09_020228) do
+ActiveRecord::Schema[8.1].define(version: 2026_05_13_163908) do
   create_schema "topology"
 
   # These are extensions that must be enabled in order to support this database
@@ -204,6 +204,15 @@ ActiveRecord::Schema[8.1].define(version: 2026_05_09_020228) do
     t.integer "munid"
     t.index ["geoid"], name: "snibmapas_geoid_idx"
     t.index ["idejemplar"], name: "snibmapas_idejemplar_idx"
+  end
+
+  create_table "public.solid_cache_entries", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.datetime "expires_at"
+    t.string "key", null: false
+    t.binary "value", null: false
+    t.index ["expires_at"], name: "index_solid_cache_entries_on_expires_at"
+    t.index ["key"], name: "index_solid_cache_entries_on_key", unique: true
   end
 
   create_table "public.sp_snib", id: false, force: :cascade do |t|

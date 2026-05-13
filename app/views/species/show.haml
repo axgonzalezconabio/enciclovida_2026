@@ -1,0 +1,24 @@
+.container.mx-auto.px-4.py-8
+  .max-w-4xl.mx-auto
+    .bg-white.rounded-lg.shadow-lg.overflow-hidden
+      .bg-gradient-to-r.from-green-600.to-emerald-700.px-6.py-8
+        %h1.text-3xl.font-bold.text-white.mb-2= @specie.nombre_cientifico
+        %p.text-green-100.text-xl
+          = "Sin nombre común"
+      .p-6
+        .grid.grid-cols-1.md:grid-cols-2.gap-6.mb-8
+          .border-b.pb-4
+            %h3.text-sm.font-semibold.text-gray-500.uppercase.mb-2 Nombre científico
+            %p.text-gray-800= @specie.Nombre
+          
+          .border-b.pb-4
+            %h3.text-sm.font-semibold.text-gray-500.uppercase.mb-2 Nombre común
+            %p.text-gray-800 "No disponible"
+      
+            
+
+          
+            
+        
+        .mt-8.pt-6.border-t
+          = link_to "← Volver a la búsqueda", search_path(q: params[:q]), class: "text-green-600 hover:text-green-700 font-medium"

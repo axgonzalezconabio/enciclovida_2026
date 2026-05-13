@@ -1,0 +1,121 @@
+= form_with url: search_path, method: :get, local: false,
+class: "mt-6 flex items-center bg-white rounded-full max-w-xl w-full overflow-hidden shadow-sm border border-gray-200 px-2" do |f|
+  .pl-3.text-gray-400
+    %svg.w-5.h-5{ fill: "none", stroke: "currentColor", viewBox: "0 0 24 24" }
+      %path{ "stroke-linecap": "round", "stroke-linejoin": "round", "stroke-width": "2", d: "M21 21l-4.35-4.35M17 10a7 7 0 11-14 0 7 7 0 0114 0z" }
+
+  = f.text_field :q,
+    placeholder: "Escribe un nombre común o cientifico...",
+    class: "flex-1 px-3 py-2 text-gray-700 outline-none bg-transparent",
+     id: "search-input"
+    
+  = f.button type: "submit",
+    class: "bg-green-600 hover:bg-green-700 w-11 h-11 flex items-center justify-center rounded-full transition-all shadow-md",ata: { action: "click->search#search" } do
+    %svg.w-5.h-5.text-white{ fill: "none", stroke: "currentColor", viewBox: "0 0 24 24" }
+      %path{ "stroke-linecap": "round", "stroke-linejoin": "round", "stroke-width": "2", d: "M21 21l-4.35-4.35M17 10a7 7 0 11-14 0 7 7 0 0114 0z" }
+#autocomplete-results{ data: { search_target: "autocomplete" }, class: "hidden absolute z-10 w-full max-w-xl bg-white rounded-lg shadow-lg mt-1" }
+
+#results{ data: { search_target: "results" }, class: "mt-8 max-w-2xl mx-auto" }
+
+:javascript
+  document.addEventListener('DOMContentLoaded', function() {
+    const searchInput = document.getElementById('search-input');
+    const autocompleteResults = document.getElementById('autocomplete-results');
+    const resultsContainer = document.getElementById('results');
+    
+    let debounceTimer;
+    let hideTimeout;
+    
+    if (!searchInput) return;
+    
+    // Función para autocompletado
+    function updateAutocomplete() {
+      clearTimeout(debounceTimer);
+      const query = searchInput.value;
+      
+      if (query.length < 2) {
+        autocompleteResults.classList.add('hidden');
+        return;
+      }
+      
+      debounceTimer = setTimeout(() => {
+        fetch(`/autocomplete?q=${encodeURIComponent(query)}`)
+          .then(response => response.json())
+          .then(data => renderAutocomplete(data));
+      }, 300);
+    }
+    
+    function renderAutocomplete(items) {
+      if (items.length === 0) {
+        autocompleteResults.classList.add('hidden');
+        return;
+      }
+      
+      const html = items.map(item => `
+        <div class="px-4 py-2 hover:bg-gray-100 cursor-pointer border-b"
+             data-cientifico="${item.nombre_cientifico}">
+          <div class="font-semibold">${item.nombre_cientifico}</div>
+          <div class="text-sm text-gray-600">${item.nombre_comun}</div>
+        </div>
+      `).join('');
+      
+      autocompleteResults.innerHTML = html;
+      autocompleteResults.classList.remove('hidden');
+      
+      // Agregar event listeners a los resultados
+      document.querySelectorAll('#autocomplete-results > div').forEach(div => {
+        div.addEventListener('click', function() {
+          const cientifico = this.dataset.cientifico;
+          searchInput.value = cientifico;
+          autocompleteResults.classList.add('hidden');
+          performSearch();
+        });
+      });
+    }
+    
+    // Función para búsqueda principal
+    function performSearch() {
+      const query = searchInput.value;
+      
+      if (query.length < 2) {
+        resultsContainer.innerHTML = '';
+        return;
+      }
+      
+      fetch(`/search?q=${encodeURIComponent(query)}`, {
+        headers: { 'Accept': 'application/json' }
+      })
+      .then(response => response.text())
+      .then(html => {
+        resultsContainer.innerHTML = html;
+      });
+    }
+    
+    // Función para ocultar autocompletado
+    function hideAutocomplete() {
+      hideTimeout = setTimeout(() => {
+        autocompleteResults.classList.add('hidden');
+      }, 200);
+    }
+    
+    function showAutocomplete() {
+      clearTimeout(hideTimeout);
+      if (autocompleteResults.innerHTML.trim() !== '') {
+        autocompleteResults.classList.remove('hidden');
+      }
+    }
+    
+    // Event listeners
+    searchInput.addEventListener('input', updateAutocomplete);
+    searchInput.addEventListener('focus', showAutocomplete);
+    searchInput.addEventListener('blur', hideAutocomplete);
+    
+    // Prevenir submit normal del formulario
+    const form = document.getElementById('search-form');
+    if (form) {
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        performSearch();
+      });
+    }
+  });
