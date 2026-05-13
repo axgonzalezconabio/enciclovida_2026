@@ -1,0 +1,32 @@
+%section.py-16{ class: "bg-gradient-to-b from-[oklch(55.1%_0.027_264.364)] to-[oklch(35%_0.02_260)] " }
+  .container.mx-auto.px-4
+    .text-center.mb-12
+      .inline-block.p-2.rounded-full.mb-4{ class: "bg-white/10" }
+        .text-4xl 🤝
+      
+      %h2.text-3xl.md:text-4xl.font-bold.text-white.mb-6
+        EncicloVida funciona gracias a la 
+        %span{ class: "text-[oklch(64.8%_0.2_131.684)]" } colaboración
+      
+      %p.text-lg.md:text-xl{ class: "text-white/80 max-w-4xl mx-auto" }
+        de investigadores mexicanos de una gran cantidad de instituciones académicas 
+        y financieras, a través de su participación en cientos de proyectos de la 
+        CONABIO desde 1992 y reúne otros contenidos conectándose a:
+
+    .grid.grid-cols-2.md:grid-cols-3.lg:grid-cols-6.gap-4.mt-12
+      
+      - ["CONABIO", "aVerAves", "Encyclopedia of life", "CITES", "Biblioteca Macaulay", "Jardin Botanico de Missouri", "Especies en riesgo en el mundo","Wikipedia"].each do |inst|
+        .flex.items-center.justify-center.p-4.rounded-xl.border.transition-all.duration-300{ class: "bg-white/10 backdrop-blur-sm border-white/20 hover:bg-white/20" }
+          .text-white.text-center
+            .text-xl.font-bold= inst
+
+    %h2.mt-4.text-3xl.md:text-4xl.font-bold.text-white.mb-6
+      Para contenido 
+      %span{ class: "text-[oklch(64.8%_0.2_131.684)]" } academico:
+
+    .grid.grid-cols-2.md:grid-cols-3.lg:grid-cols-6.gap-4.mt-12
+      
+      - ["CONABIO", "Biodiversity Heritage Library", "ResearchGate", "Google academico"].each do |inst|
+        .flex.items-center.justify-center.p-4.rounded-xl.border.transition-all.duration-300{ class: "bg-white/10 backdrop-blur-sm border-white/20 hover:bg-white/20" }
+          .text-white.text-center
+            .text-xl.font-bold= inst

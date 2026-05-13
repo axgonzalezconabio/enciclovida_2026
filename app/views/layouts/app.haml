@@ -1,0 +1,35 @@
+!!!
+%html
+  %head
+    %meta{charset: "UTF-8"}
+    %meta{name: "viewport", content: "width=device-width, initial-scale=1.0"}
+    %title EncicloVida - Plataforma de Biodiversidad
+    = csrf_meta_tags
+    = csp_meta_tag
+    %script{ src: "https://cdn.tailwindcss.com" }
+    = stylesheet_link_tag "application", "data-turbo-track": "reload"
+    = javascript_importmap_tags
+
+  %body.min-h-screen{ class: "bg-gradient-to-b from-[oklch(70.7%_0.022_261.325)] to-[oklch(85%_0.02_260)]" }
+    .container-fluid
+      = render "shared/navbar" 
+      - if flash[:notice]
+        .bg-green-100.border.border-green-400.text-green-700.px-4.py-3.rounded-md.mb-4.flex.justify-between.items-center
+          %span= flash[:notice]
+          %button{ data: { action: "click->flash#dismiss" }, class: "text-green-700" }
+            %svg.w-4.h-4{ fill: "none", stroke: "currentColor", viewBox: "0 0 24 24" }
+              %path{ d: "M6 18L18 6M6 6l12 12", "stroke-linecap": "round", "stroke-linejoin": "round", "stroke-width": "2" }
+      - if flash[:alert]
+        .bg-yellow-100.border.border-yellow-400.text-yellow-700.px-4.py-3.rounded-md.mb-4.flex.justify-between.items-center
+          %span= flash[:alert]
+          %button{ data: { action: "click->flash#dismiss" }, class: "text-yellow-700" }
+            %svg.w-4.h-4{ fill: "none", stroke: "currentColor", viewBox: "0 0 24 24" }
+              %path{ d: "M6 18L18 6M6 6l12 12", "stroke-linecap": "round", "stroke-linejoin": "round", "stroke-width": "2" }
+      - if flash[:error]
+        .bg-red-100.border.border-red-400.text-red-700.px-4.py-3.rounded-md.mb-4.flex.justify-between.items-center
+          %span= flash[:error]
+          %button{ data: { action: "click->flash#dismiss" }, class: "text-red-700" }
+            %svg.w-4.h-4{ fill: "none", stroke: "currentColor", viewBox: "0 0 24 24" }
+              %path{ d: "M6 18L18 6M6 6l12 12", "stroke-linecap": "round", "stroke-linejoin": "round", "stroke-width": "2" }
+      = yield
+    

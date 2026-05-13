@@ -1,0 +1,33 @@
+%nav.bg-transparent
+  .container.mx-auto.px-4
+    .flex.justify-between.items-center.h-20.mt-4.mb-4
+
+      / LOGO PRINCIPAL (SIEMPRE VISIBLE)
+      = link_to root_path, class: "flex items-center h-full flex-shrink-0" do
+        = image_tag "logo.png",
+          class: "h-full max-h-16 sm:max-h-20 md:max-h-24 w-auto object-contain"
+
+      / CENTRO (LOGIN / USER)
+      .flex.items-center.gap-4
+
+        - if authenticated?
+
+          .relative
+            %button.flex.items-center.gap-2.text-gray-700.hover:text-green-600{ onclick: "document.getElementById('user-dropdown').classList.toggle('hidden')" }
+              %span= Current.user.nombre.presence || Current.user.email_address
+              %svg.w-4.h-4{ fill: "none", stroke: "currentColor", viewBox: "0 0 24 24" }
+                %path{ d: "M19 9l-7 7-7-7", "stroke-linecap": "round", "stroke-linejoin": "round", "stroke-width": "2" }
+
+            #user-dropdown.hidden.absolute.right-0.mt-2.w-48.bg-white.rounded-md.shadow-lg.py-1.z-50
+              = button_to "Cerrar Sesión", logout_path, method: :delete, class: "block w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-gray-100"
+
+        - else
+          = link_to login_path,
+            class: "flex items-center gap-2 border border-white text-white px-4 py-2 rounded-full hover:bg-white hover:text-black transition duration-300" do
+            Iniciar sesión
+
+      / CONABIO (SOLO MD EN ADELANTE)
+      = link_to root_path,
+        class: "hidden md:flex items-center h-full flex-shrink-0" do
+        = image_tag "conabio.png",
+          class: "h-full max-h-14 md:max-h-18 lg:max-h-20 w-auto object-contain opacity-90"

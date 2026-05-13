@@ -1,0 +1,62 @@
+- bg = "background-image: linear-gradient(to right, rgba(0,0,0,0.9), rgba(0,0,0,0.5), transparent), url(#{asset_path('hero.png')});"
+.grid.gap-4.min-h-screen.bg-cover.bg-center.bg-no-repeat.mx-auto.px-4.py-8{ style: bg }
+  .col-span-12.h-20.md:h-32
+    = render "shared/navbar"
+  .col-span-12.h-20.md:h-32 
+  / ================= LEFT
+  .col-span-12.md:col-span-6.md:col-start-2
+    %section
+      %h2.-mt-10.text-5xl.md:text-6xl.font-bold.leading-tight.text-white
+        Descubre la
+        %br/
+        biodiversidad
+        %br/
+        %span{ class: "text-[oklch(64.8%_0.2_131.684)]" }
+          de México
+
+      %p{ class: "mt-4 text-lg text-white/80 max-w-xl" }
+        Es una plataforma web de consulta creada por la CONABIO, para conocer a las especies 
+        y grupos que viven en México. Integra información que la Comisión Nacional 
+        para el Conocimiento y Uso de la Biodiversidad (CONABIO) ha reunido a través del 
+        Sistema Nacional de Información sobre Biodiversidad (SNIB)
+      = form_with url: "", method: :get, class: "mt-6 flex items-center bg-white rounded-full max-w-xl w-full overflow-hidden shadow-sm border border-gray-200 px-2" do |f|
+        .pl-3.text-gray-400
+          %svg.w-5.h-5{ fill: "none", stroke: "currentColor", viewBox: "0 0 24 24" }
+            %path{ "stroke-linecap": "round", "stroke-linejoin": "round", "stroke-width": "2", d: "M21 21l-4.35-4.35M17 10a7 7 0 11-14 0 7 7 0 0114 0z" }
+
+        = f.text_field :q,
+          placeholder: "Escribe un nombre común o cientifico...",
+          class: "flex-1 px-3 py-2 text-gray-700 outline-none bg-transparent"
+
+        = f.button type: "submit", class: "bg-green-600 hover:bg-green-700 w-11 h-11 flex items-center justify-center rounded-full transition-all shadow-md" do
+          %svg.w-5.h-5.text-white{ fill: "none", stroke: "currentColor", viewBox: "0 0 24 24" }
+            %path{ "stroke-linecap": "round", "stroke-linejoin": "round", "stroke-width": "2", d: "M21 21l-4.35-4.35M17 10a7 7 0 11-14 0 7 7 0 0114 0z" }
+
+  / ================= RIGHT - Card
+  .col-span-12.md:col-span-4.md:col-start-8
+    %div{ class: "w-full max-w-sm mx-auto md:mx-0 rounded-2xl bg-black/40 backdrop-blur-md text-white p-5 shadow-lg border border-white/10" }
+      %h3.text-lg.font-semibold.break-words.leading-snug
+        Quetzal resplandeciente
+
+      %p{ class: "text-sm text-white/70 italic mt-1" }
+        Pharomachrus mocinno
+
+      .mt-4.space-y-3.text-sm
+        / ✅ CORREGIDO - usa class con comillas
+        .flex.items-center.gap-2{ class: "text-white/80" }
+          %span 📍
+          %span Bosques nublados
+
+        .flex.items-center.gap-2{ class: "text-white/80" }
+          %span 🌎
+          %span Veracruz, México
+
+        .flex.items-center.gap-2{ class: "text-white/80" }
+          %span ⚠️
+          %span
+            En riesgo
+            %span.inline-block.w-2.h-2.bg-orange-400.rounded-full.ml-1
+
+      .mt-5
+        %a.inline-flex.items-center.gap-2.text-green-400.font-medium.hover:text-green-300.transition{ href: "#" }
+          Ver ficha →
